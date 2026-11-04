@@ -1,7 +1,6 @@
-import { motion } from "framer-motion";
-import type { FormEvent } from "react";
+import { FormEvent } from "react";
+import { MacWindowFrame } from "./MacWindowFrame";
 
-/** Matches prior portfolio WhatsApp deep link */
 const WA_NUMBER = "8465996338";
 
 export function Contact() {
@@ -17,126 +16,125 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative bg-neutral-50 px-6 py-28 text-neutral-950 sm:px-10">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[380px] bg-[radial-gradient(circle_at_50%_100%,rgba(0,0,0,0.04),transparent_55%)]" />
+    <section id="contact" className="py-2">
+      <MacWindowFrame title="Social / Get In Touch — Send a Message">
+        <div className="grid gap-6 lg:grid-cols-2">
+          {/* Left: Contact Info */}
+          <div className="space-y-4 border-2 border-black bg-[#FAFAFA] p-5 shadow-[2px_2px_0_#000]">
+            <div>
+              <span className="font-retro text-xs font-bold uppercase text-black">
+                Communication Channels
+              </span>
+              <p className="mt-2 font-sans text-xs text-black/80 leading-relaxed">
+                Open to full-time software engineering roles, internships, and freelance collaborations. Send a message to reach me directly on WhatsApp.
+              </p>
+            </div>
 
-      <div className="relative mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start"
-        >
-          <div>
-            <p className="font-sans text-[0.6875rem] font-semibold uppercase tracking-editorial text-neutral-700">
-              Get in touch
-            </p>
-            <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-tight text-neutral-950">
-              Let's connect.
-            </h2>
-            <p className="mt-6 max-w-md font-sans font-medium leading-relaxed text-neutral-800">
-              Open to full-time roles, internships, and freelance collaborations. I respond quickly — reach me directly via WhatsApp or email.
-            </p>
-
-            {/* Direct contact links */}
-            <div className="mt-8 space-y-3">
-              <a
-                href="mailto:gajavellisaiteja123@gmail.com"
-                className="flex items-center gap-3 font-sans text-sm font-semibold text-neutral-950 hover:text-neutral-600 transition-colors group"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white text-base group-hover:border-neutral-950 transition-colors">✉️</span>
-                gajavellisaiteja123@gmail.com
-              </a>
-              <a
-                href="https://www.linkedin.com/in/gajavelli-sai-teja-509266246"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 font-sans text-sm font-semibold text-neutral-950 hover:text-neutral-600 transition-colors group"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white text-base group-hover:border-neutral-950 transition-colors">💼</span>
-                linkedin.com/in/gajavelli-sai-teja
-              </a>
-              <a
-                href="https://github.com/saiteja00743"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 font-sans text-sm font-semibold text-neutral-950 hover:text-neutral-600 transition-colors group"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white text-base group-hover:border-neutral-950 transition-colors">⌨️</span>
-                github.com/saiteja00743
-              </a>
-              <a
-                href={`https://wa.me/${WA_NUMBER}`}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 font-sans text-sm font-semibold text-neutral-950 hover:text-neutral-600 transition-colors group"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-300 bg-white text-base group-hover:border-neutral-950 transition-colors">💬</span>
-                WhatsApp · +91 8465996338
-              </a>
+            <div className="space-y-2 border-t border-black/20 pt-3">
+              {[
+                {
+                  label: "Email",
+                  value: "gajavellisaiteja123@gmail.com",
+                  href: "mailto:gajavellisaiteja123@gmail.com",
+                  icon: "✉️",
+                },
+                {
+                  label: "LinkedIn",
+                  value: "linkedin.com/in/gajavelli-sai-teja-509266246",
+                  href: "https://www.linkedin.com/in/gajavelli-sai-teja-509266246",
+                  icon: "💼",
+                },
+                {
+                  label: "GitHub",
+                  value: "github.com/saiteja00743",
+                  href: "https://github.com/saiteja00743",
+                  icon: "⌨️",
+                },
+                {
+                  label: "WhatsApp",
+                  value: "+91 8465996338",
+                  href: `https://wa.me/${WA_NUMBER}`,
+                  icon: "💬",
+                },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-center justify-between border border-black/10 bg-white p-2 font-sans text-xs"
+                >
+                  <span className="flex items-center gap-2 font-retro text-[10px] font-bold text-black">
+                    <span>{item.icon}</span> {item.label}:
+                  </span>
+                  <a
+                    href={item.href}
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel="noreferrer"
+                    className="font-medium text-[#000080] underline hover:text-black truncate max-w-[200px] sm:max-w-xs"
+                  >
+                    {item.value}
+                  </a>
+                </div>
+              ))}
             </div>
           </div>
 
-          <motion.form
+          {/* Right: Retro Message Form */}
+          <form
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
-            className="glass-light glass-light-hover rounded-2xl border-black/[0.08] p-8 sm:p-10"
+            className="space-y-4 border-2 border-black bg-white p-5 shadow-[2px_2px_0_#000]"
           >
-            <p className="mb-6 font-sans text-xs font-semibold uppercase tracking-widest text-neutral-600">
-              Send a message — goes straight to my WhatsApp
-            </p>
-            <label className="block">
-              <span className="font-sans text-[0.625rem] font-semibold uppercase tracking-[0.35em] text-neutral-700">
-                Name
+            <div>
+              <span className="font-retro text-xs font-bold uppercase text-black">
+                Send Direct Message (via WhatsApp)
               </span>
+            </div>
+
+            <div>
+              <label className="block font-retro text-[10px] font-bold uppercase text-black mb-1">
+                Your Name:
+              </label>
               <input
                 name="name"
                 required
-                autoComplete="name"
-                className="mt-3 w-full border border-neutral-400/40 bg-white/90 px-4 py-3.5 font-sans font-medium text-neutral-950 placeholder:text-neutral-500 outline-none backdrop-blur-md transition-[border,background] duration-300 focus:border-neutral-600 focus:bg-white"
-                placeholder="Your name"
+                className="retro-input w-full text-xs"
+                placeholder="Recruiter / Collaborator Name"
               />
-            </label>
-            <label className="mt-6 block">
-              <span className="font-sans text-[0.625rem] font-semibold uppercase tracking-[0.35em] text-neutral-700">
-                Email
-              </span>
+            </div>
+
+            <div>
+              <label className="block font-retro text-[10px] font-bold uppercase text-black mb-1">
+                Your Email:
+              </label>
               <input
                 name="email"
                 type="email"
                 required
-                autoComplete="email"
-                className="mt-3 w-full border border-neutral-400/40 bg-white/90 px-4 py-3.5 font-sans font-medium text-neutral-950 placeholder:text-neutral-500 outline-none backdrop-blur-md transition-[border,background] duration-300 focus:border-neutral-600 focus:bg-white"
-                placeholder="you@company.com"
+                className="retro-input w-full text-xs"
+                placeholder="name@company.com"
               />
-            </label>
-            <label className="mt-6 block">
-              <span className="font-sans text-[0.625rem] font-semibold uppercase tracking-[0.35em] text-neutral-700">
-                Message
-              </span>
+            </div>
+
+            <div>
+              <label className="block font-retro text-[10px] font-bold uppercase text-black mb-1">
+                Message:
+              </label>
               <textarea
                 name="message"
                 required
-                rows={4}
-                className="mt-3 w-full resize-y border border-neutral-400/40 bg-white/90 px-4 py-3.5 font-sans font-medium text-neutral-950 placeholder:text-neutral-500 outline-none backdrop-blur-md transition-[border,background] duration-300 focus:border-neutral-600 focus:bg-white"
-                placeholder="I'd like to discuss a role / project…"
+                rows={3}
+                className="retro-input w-full text-xs"
+                placeholder="I would like to discuss an opportunity or project..."
               />
-            </label>
-            <motion.button
+            </div>
+
+            <button
               type="submit"
-              whileHover={{ scale: 1.01 }}
-              whileTap={{ scale: 0.99 }}
-              className="mt-8 w-full border border-neutral-950 bg-neutral-950 py-4 font-sans text-[0.6875rem] font-semibold uppercase tracking-editorial text-white transition-colors duration-500 hover:bg-white hover:text-neutral-950"
+              className="retro-btn retro-btn-primary w-full py-2.5 text-center text-xs"
             >
-              Send via WhatsApp
-            </motion.button>
-          </motion.form>
-        </motion.div>
-      </div>
+              Transmit Message to WhatsApp 💬
+            </button>
+          </form>
+        </div>
+      </MacWindowFrame>
     </section>
   );
 }

@@ -1,139 +1,127 @@
-import { motion } from "framer-motion";
-
-const reveal = {
-  hidden: { opacity: 0, y: 32 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+import { MacWindowFrame } from "./MacWindowFrame";
 
 const stats = [
   { value: "15+", label: "Projects Shipped" },
-  { value: "2", label: "Internships" },
+  { value: "2", label: "Internships Completed" },
   { value: "B.Sc. CS", label: "Final Year (Hons)" },
-  { value: "2026", label: "Available From" },
+  { value: "Immediate", label: "Availability" },
 ];
 
 export function About() {
   return (
-    <section
-      id="about"
-      className="relative overflow-hidden bg-neutral-50 px-6 py-28 text-neutral-950 sm:px-10"
-    >
-      <div className="pointer-events-none absolute right-0 top-0 h-[420px] w-[420px] -translate-y-1/2 translate-x-1/3 rounded-full bg-black/[0.03] blur-3xl" />
-
-      <div className="mx-auto max-w-6xl space-y-16">
-        {/* Header */}
-        <motion.div
-          variants={reveal}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-80px" }}
-        >
-          <p className="font-sans text-[0.6875rem] font-semibold uppercase tracking-editorial text-neutral-700">
-            About me
-          </p>
-          <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-tight tracking-tight text-neutral-950">
-            Full Stack Developer &amp; AI Engineer
-          </h2>
-        </motion.div>
-
-        {/* Main grid */}
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-start">
-          {/* Left — quick facts */}
-          <motion.div
-            variants={reveal}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-80px" }}
-            className="space-y-8"
-          >
-            {/* Stats row */}
-            <div className="grid grid-cols-2 gap-4">
-              {stats.map((s) => (
-                <div
-                  key={s.label}
-                  className="glass-light rounded-xl border border-black/8 p-5"
-                >
-                  <p className="font-display text-3xl font-semibold text-neutral-950">{s.value}</p>
-                  <p className="mt-1 font-sans text-xs font-semibold uppercase tracking-widest text-neutral-600">{s.label}</p>
+    <section id="about" className="py-2">
+      <MacWindowFrame title="Read Me — About Gajavelli Sai Teja">
+        <div className="space-y-6">
+          {/* Stats Bar */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {stats.map((s) => (
+              <div
+                key={s.label}
+                className="border-2 border-black bg-[#F5F5F5] p-3 text-center shadow-[2px_2px_0_#000]"
+              >
+                <div className="font-retro text-2xl font-bold text-black sm:text-3xl">
+                  {s.value}
                 </div>
-              ))}
+                <div className="mt-1 font-retro text-[9px] font-bold uppercase tracking-wider text-black/70">
+                  {s.label}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Main Grid: Bio + Details */}
+          <div className="grid gap-6 lg:grid-cols-2">
+            {/* Bio Card */}
+            <div className="space-y-4 border-2 border-black bg-white p-5 shadow-[2px_2px_0_#000]">
+              <div className="flex items-center justify-between border-b border-black pb-2">
+                <span className="font-retro text-xs font-bold uppercase text-black">
+                  Developer Profile
+                </span>
+                <span className="retro-badge retro-badge-cyan">Active 2026</span>
+              </div>
+
+              <div className="space-y-3 font-sans text-sm font-medium leading-relaxed text-black/90">
+                <p>
+                  I'm a <strong className="font-semibold text-black">Final-year B.Sc. (Hons) Computer Science</strong> student specializing in <strong className="font-semibold text-black">Full Stack Web Development</strong> and <strong className="font-semibold text-black">Artificial Intelligence</strong>.
+                </p>
+                <p>
+                  I build production-quality web applications and AI systems end-to-end — from database schemas and REST APIs to responsive frontends and cloud deployments.
+                </p>
+                <p>
+                  With <strong className="font-semibold text-black">15+ shipped open-source projects</strong> and <strong className="font-semibold text-black">2 internships</strong> (UptoSkills &amp; IBM SkillsBuild × Edunet × AICTE), I am ready to contribute to high-impact software engineering teams from day one.
+                </p>
+              </div>
+
+              <div className="border-t border-black pt-3">
+                <span className="font-retro text-[10px] font-bold uppercase text-black/60">
+                  Core Mission
+                </span>
+                <p className="mt-1 font-retro text-sm font-bold text-[#000080]">
+                  Build intelligent tools that solve real problems.
+                </p>
+              </div>
             </div>
 
-            {/* Key info */}
-            <div className="space-y-3 rounded-xl border border-black/8 bg-white/60 p-6 font-sans text-sm font-medium text-neutral-800 backdrop-blur-sm">
-              <div className="flex items-center gap-3">
-                <span className="text-neutral-500">🎓</span>
-                <span><strong>B.Sc. (Hons) Computer Science</strong> — Kakatiya Government College</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-neutral-500">📍</span>
-                <span>Telangana, India</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-neutral-500">📧</span>
-                <a href="mailto:gajavellisaiteja123@gmail.com" className="text-neutral-950 underline underline-offset-2 hover:text-neutral-600 transition-colors">
-                  gajavellisaiteja123@gmail.com
-                </a>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-neutral-500">💼</span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 text-emerald-700 font-semibold text-xs">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Open to Work — Full-time / Internship
+            {/* Quick Facts & Contact Info */}
+            <div className="space-y-3 border-2 border-black bg-[#FAFAFA] p-5 shadow-[2px_2px_0_#000]">
+              <div className="border-b border-black pb-2">
+                <span className="font-retro text-xs font-bold uppercase text-black">
+                  System Specifications
                 </span>
               </div>
-            </div>
-          </motion.div>
 
-          {/* Right — bio */}
-          <motion.div
-            variants={reveal}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-80px" }}
-            className="glass-light glass-light-hover rounded-2xl border-black/10 p-8 sm:p-10"
-          >
-            <div className="space-y-5 font-sans text-lg font-medium leading-[1.85] text-neutral-800 md:text-xl">
-              <p>
-                I'm a{" "}
-                <span className="font-semibold text-neutral-950">
-                  Final-year B.Sc. (Hons) Computer Science
-                </span>{" "}
-                student specialising in <strong>Full Stack Development</strong> and{" "}
-                <strong>Artificial Intelligence</strong>. I build production-quality web apps and AI systems end-to-end — from database design to deployment.
-              </p>
-              <p>
-                I've shipped <strong>15+ real projects</strong> including AI analytics platforms, deep learning models, multi-agent systems, and SaaS tools — all publicly deployed and open-sourced.
-              </p>
-              <p>
-                With <strong>2 internships</strong> (UptoSkills &amp; IBM SkillsBuild × AICTE), hands-on experience with production stacks (React, Node, Python, FastAPI, MongoDB), and a track record of delivering under deadlines, I'm ready to contribute from day one.
-              </p>
-            </div>
-            <div className="mt-10 grid gap-6 border-t border-black/10 pt-10 sm:grid-cols-2">
-              <div>
-                <p className="font-sans text-[0.625rem] font-semibold uppercase tracking-[0.35em] text-neutral-600">
-                  Core Stack
-                </p>
-                <p className="mt-2 font-display text-xl font-semibold text-neutral-950">
-                  React · Node.js · Python · AI/ML
-                </p>
+              <div className="space-y-2.5 font-sans text-xs">
+                <div className="flex items-start gap-2.5 border-b border-black/10 pb-2">
+                  <span className="font-retro font-bold text-black">🎓 Degree:</span>
+                  <span className="text-black/80">
+                    B.Sc. (Hons) Computer Science — Kakatiya Government College
+                  </span>
+                </div>
+
+                <div className="flex items-start gap-2.5 border-b border-black/10 pb-2">
+                  <span className="font-retro font-bold text-black">📍 Location:</span>
+                  <span className="text-black/80">Telangana, India (Open to Relocation &amp; Remote)</span>
+                </div>
+
+                <div className="flex items-start gap-2.5 border-b border-black/10 pb-2">
+                  <span className="font-retro font-bold text-black">✉️ Email:</span>
+                  <a
+                    href="mailto:gajavellisaiteja123@gmail.com"
+                    className="font-medium text-[#000080] underline hover:text-black"
+                  >
+                    gajavellisaiteja123@gmail.com
+                  </a>
+                </div>
+
+                <div className="flex items-start gap-2.5 border-b border-black/10 pb-2">
+                  <span className="font-retro font-bold text-black">💼 Status:</span>
+                  <span className="font-semibold text-[#008800]">
+                    Open for Full-Time &amp; Internship Roles
+                  </span>
+                </div>
+
+                <div className="flex items-start gap-2.5 pt-1">
+                  <span className="font-retro font-bold text-black">⚡ Agency:</span>
+                  <a
+                    href="https://teja-agency-startup.vercel.app/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-medium text-[#000080] underline hover:text-black"
+                  >
+                    teja-agency-startup.vercel.app ↗
+                  </a>
+                </div>
               </div>
-              <div>
-                <p className="font-sans text-[0.625rem] font-semibold uppercase tracking-[0.35em] text-neutral-600">
-                  Goal
-                </p>
-                <p className="mt-2 font-display text-xl font-medium text-neutral-900">
-                  Build things that matter.
-                </p>
+
+              <div className="pt-3">
+                <a href="#contact" className="retro-btn retro-btn-primary w-full text-center">
+                  Get In Touch Directly 💬
+                </a>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
-      </div>
+      </MacWindowFrame>
     </section>
   );
 }

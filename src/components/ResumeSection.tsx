@@ -1,86 +1,84 @@
-import { motion } from "framer-motion";
+import { MacWindowFrame } from "./MacWindowFrame";
 
 const downloads = [
   {
     label: "Resume (PDF)",
-    sub: "2026, one-page profile",
+    sub: "One-page clean engineering resume (2026)",
     href: "/Sai Teja Gajavelli 2026.pdf",
     filename: "Sai_Teja_Gajavelli_Resume_2026.pdf",
+    tag: "Recommended",
   },
   {
     label: "Curriculum Vitae (PDF)",
-    sub: "2026, extended detail",
+    sub: "Extended academic & project documentation (2026)",
     href: "/CV 2026.pdf",
     filename: "Sai_Teja_Gajavelli_CV_2026.pdf",
+    tag: "Comprehensive",
   },
   {
-    label: "Resume (Word)",
-    sub: "DOCX, editable source",
+    label: "Resume (Word DOCX)",
+    sub: "Editable Microsoft Word document source",
     href: "/Sai Teja Gajavelli resume creating.docx",
     filename: "Sai_Teja_Gajavelli_Resume.docx",
+    tag: "Editable",
   },
 ];
 
 export function ResumeSection() {
   return (
-    <section id="resume" className="relative bg-black px-6 py-28 sm:px-10">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(255,255,255,0.05),transparent_50%)]" />
-
-      <div className="relative mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-14 max-w-2xl"
-        >
-          <h2 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold text-white text-display-contrast">
-            Resume and Curriculum Vitae
-          </h2>
-          <p className="mt-4 font-sans font-medium text-white/85">
-            Concise profiles of my experience in full-stack development, AI, and
-            structured problem solving, offered in PDF and Word so recruiters,
-            mentors, and collaborators can review my background in the format
-            they prefer.
+    <section id="resume" className="py-2">
+      <MacWindowFrame title="Download Documents — Resume & Curriculum Vitae">
+        <div className="space-y-6">
+          <p className="font-sans text-xs text-black/80">
+            Available in PDF and Word formats for technical recruiters, mentors, and hiring managers.
           </p>
-        </motion.div>
 
-        <div className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {downloads.map((d, i) => (
-            <motion.a
-              key={d.href}
-              href={encodeURI(d.href)}
-              download={d.filename}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{
-                delay: i * 0.08,
-                duration: 0.75,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              whileHover={{ y: -8 }}
-              className="glass-dark glass-dark-hover group flex flex-col rounded-2xl p-8"
-            >
-              <span className="font-display text-2xl font-semibold text-white">{d.label}</span>
-              <span className="mt-3 font-sans text-sm font-medium text-white/80">{d.sub}</span>
-              <span className="mt-10 inline-flex items-center gap-2 font-sans text-[0.6875rem] font-semibold uppercase tracking-editorial text-white/90 transition-colors group-hover:text-white">
-                Download
-                <svg
-                  className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.25"
-                  aria-hidden
-                >
-                  <path d="M12 4v12m0 0l4-4m-4 4l-4-4M5 19h14" />
-                </svg>
-              </span>
-            </motion.a>
-          ))}
+          <div className="grid gap-4 sm:grid-cols-3">
+            {downloads.map((doc) => (
+              <div
+                key={doc.filename}
+                className="flex flex-col justify-between border-2 border-black bg-white p-5 shadow-[2px_2px_0_#000]"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between border-b border-black pb-2">
+                    <span className="font-retro text-[9px] font-bold text-black/60">
+                      FILE
+                    </span>
+                    <span className="retro-badge retro-badge-cyan">
+                      {doc.tag}
+                    </span>
+                  </div>
+
+                  <h3 className="font-retro text-sm font-bold text-black">
+                    {doc.label}
+                  </h3>
+                  <p className="font-sans text-xs text-black/70">
+                    {doc.sub}
+                  </p>
+                </div>
+
+                <div className="mt-5 space-y-2 border-t border-black/20 pt-3">
+                  <a
+                    href={encodeURI(doc.href)}
+                    download={doc.filename}
+                    className="retro-btn retro-btn-primary w-full text-center"
+                  >
+                    Download File 💾
+                  </a>
+                  <a
+                    href={encodeURI(doc.href)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="retro-btn w-full text-center"
+                  >
+                    Preview in Browser ↗
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </MacWindowFrame>
     </section>
   );
 }

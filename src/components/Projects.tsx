@@ -1,6 +1,6 @@
-import { motion, AnimatePresence } from "framer-motion";
 import { useState, useMemo } from "react";
-import { projects, Project } from "../data/projects";
+import { projects } from "../data/projects";
+import { MacWindowFrame } from "./MacWindowFrame";
 
 const CATEGORIES = [
   "All",
@@ -16,7 +16,6 @@ export function Projects() {
 
   const filteredProjects = useMemo(() => {
     return projects.filter((p) => {
-      // Category filter logic
       let matchesCategory = true;
       if (selectedCategory !== "All") {
         const text = (
@@ -63,7 +62,6 @@ export function Projects() {
         }
       }
 
-      // Search query filter logic
       let matchesSearch = true;
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
@@ -84,229 +82,145 @@ export function Projects() {
   }, [selectedCategory, searchQuery]);
 
   return (
-    <section
-      id="projects"
-      className="relative bg-neutral-50 px-6 py-28 text-neutral-950 sm:px-10"
-    >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent" />
+    <section id="projects" className="py-2">
+      <MacWindowFrame
+        title={`Work / Projects (${filteredProjects.length} Files)`}
+        headerRight={
+          <span className="font-retro text-[10px] text-black">
+            {selectedCategory}
+          </span>
+        }
+      >
+        <div className="space-y-6">
+          {/* Filter Bar & Search */}
+          <div className="flex flex-col gap-4 border-b-2 border-black pb-4 sm:flex-row sm:items-center sm:justify-between">
+            {/* Category Buttons */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              {CATEGORIES.map((cat) => {
+                const active = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`retro-btn text-[10px] ${
+                      active ? "retro-btn-primary" : ""
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
 
-      <div className="relative mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
-        >
-          <div>
-            <p className="font-sans text-[0.6875rem] font-semibold uppercase tracking-editorial text-neutral-700">
-              My projects
-            </p>
-            <h2 className="mt-4 max-w-xl font-display text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-tight text-neutral-950 text-balance">
-              My projects and professional self work
-            </h2>
-          </div>
-          <p className="max-w-md font-sans font-medium text-neutral-800 lg:text-right">
-            Course work, personal builds, and practice I treat like real
-            products—shipped, documented, and always learning.
-          </p>
-        </motion.div>
-
-        {/* Filter Controls Bar */}
-        <div className="mb-14 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between border-b border-neutral-200 pb-8">
-          {/* Category Pills */}
-          <div className="flex flex-wrap items-center gap-2">
-            {CATEGORIES.map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  aria-pressed={active}
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`relative rounded-full px-4 py-1.5 font-sans text-xs font-semibold tracking-wider transition-all duration-300 ${
-                    active
-                      ? "bg-neutral-950 text-white shadow-md"
-                      : "border border-neutral-300 bg-white/60 text-neutral-700 hover:border-neutral-950 hover:text-neutral-950"
-                  }`}
-                >
-                  {cat}
-                  {active && (
-                    <motion.div
-                      layoutId="activeFilterDot"
-                      className="absolute -bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-neutral-950"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Search Bar Input */}
-          <div className="relative w-full sm:w-72">
-            <svg
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            {/* Live Search Input */}
+            <div className="relative sm:w-64">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search projects..."
+                className="retro-input w-full text-xs"
+                aria-label="Search projects"
               />
-            </svg>
-            <input
-              aria-label="Search projects or technology stack"
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search projects or stack..."
-              className="w-full rounded-full border border-neutral-300 bg-white/80 py-2 pl-10 pr-9 text-xs font-sans font-medium text-neutral-900 placeholder-neutral-400 backdrop-blur-sm transition-all focus:border-neutral-950 focus:outline-none focus:ring-1 focus:ring-neutral-950"
-            />
-            {searchQuery && (
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 font-retro text-xs text-black/60 hover:text-black"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Projects Grid */}
+          {filteredProjects.length > 0 ? (
+            <div className="grid gap-6 md:grid-cols-2">
+              {filteredProjects.map((p, idx) => (
+                <article
+                  key={p.title}
+                  className="flex flex-col justify-between border-2 border-black bg-white p-4 shadow-[2px_2px_0_#000] transition-transform hover:-translate-y-0.5"
+                >
+                  <div className="space-y-3">
+                    {/* File Header */}
+                    <div className="flex items-center justify-between border-b border-black pb-2 select-none">
+                      <div className="flex items-center gap-2">
+                        <span className="font-retro text-[10px] font-bold text-black/60">
+                          {String(idx + 1).padStart(2, "0")}.APP
+                        </span>
+                      </div>
+                      <span className="retro-badge retro-badge-cyan">
+                        {p.tags?.[0] || "Featured"}
+                      </span>
+                    </div>
+
+                    {/* Image Preview with classic Mac frame */}
+                    <div className="relative aspect-[16/9] overflow-hidden border border-black bg-[#EAEAEA]">
+                      <img
+                        src={p.image}
+                        alt={p.imageAlt}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform hover:scale-105"
+                      />
+                    </div>
+
+                    {/* Title & Description */}
+                    <h3 className="font-retro text-base font-bold text-black sm:text-lg">
+                      {p.title}
+                    </h3>
+                    <p className="font-sans text-xs leading-relaxed text-black/80 line-clamp-3">
+                      {p.description}
+                    </p>
+
+                    {/* Stack Pill Box */}
+                    <div className="border border-black/20 bg-[#F9F9F9] p-2 font-retro text-[10px] font-semibold text-black/80">
+                      STACK: {p.stack}
+                    </div>
+                  </div>
+
+                  {/* Links */}
+                  <div className="mt-4 flex flex-wrap gap-2 pt-2 border-t border-black/20">
+                    <a
+                      href={p.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="retro-btn retro-btn-primary flex-1 text-center"
+                    >
+                      Live Preview ↗
+                    </a>
+                    <a
+                      href={p.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="retro-btn flex-1 text-center"
+                    >
+                      Source Code ↗
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="border-2 border-black bg-[#FAFAFA] p-8 text-center shadow-[2px_2px_0_#000]">
+              <p className="font-retro text-sm font-bold text-black">
+                No matching files found.
+              </p>
               <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-950"
-                aria-label="Clear search"
+                type="button"
+                onClick={() => {
+                  setSelectedCategory("All");
+                  setSearchQuery("");
+                }}
+                className="retro-btn retro-btn-primary mt-4"
               >
-                ✕
+                Reset Search
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
-
-        {/* Project List */}
-        <motion.div layout className="flex flex-col gap-14 lg:gap-20">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.length > 0 ? (
-              filteredProjects.map((p, index) => (
-                <ProjectRow key={p.title} project={p} index={index} />
-              ))
-            ) : (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="flex flex-col items-center justify-center py-20 text-center"
-              >
-                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-neutral-200 text-neutral-500 font-display text-2xl font-bold">
-                  ?
-                </div>
-                <h3 className="font-display text-xl font-semibold text-neutral-950">
-                  No projects match your filter
-                </h3>
-                <p className="mt-2 text-sm text-neutral-600">
-                  Try adjusting your search query or switching categories.
-                </p>
-                <button
-                  onClick={() => {
-                    setSelectedCategory("All");
-                    setSearchQuery("");
-                  }}
-                  className="mt-6 rounded-full bg-neutral-950 px-6 py-2 font-sans text-xs font-semibold uppercase tracking-widest text-white transition-all hover:bg-neutral-800"
-                >
-                  Reset Filters
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
-      </div>
+      </MacWindowFrame>
     </section>
-  );
-}
-
-function ProjectRow({
-  project,
-  index,
-}: {
-  project: Project;
-  index: number;
-}) {
-  const [imgOk, setImgOk] = useState(true);
-  const reverse = index % 2 === 1;
-  const hasTags = project.tags && project.tags.length > 0;
-
-  return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className={`grid gap-10 lg:grid-cols-2 lg:gap-16 lg:items-center ${
-        reverse ? "lg:[direction:rtl]" : ""
-      }`}
-    >
-      <div className={`${reverse ? "lg:[direction:ltr]" : ""}`}>
-        <div className="glass-light glass-light-hover group overflow-hidden rounded-2xl border-black/[0.09]">
-          <div className="relative aspect-[16/10] overflow-hidden bg-neutral-100">
-            {imgOk ? (
-              <img
-                src={project.image}
-                loading="lazy"
-                alt={project.imageAlt}
-                className="h-full w-full object-cover grayscale transition-all duration-700 ease-luxury group-hover:scale-[1.03] group-hover:grayscale-0"
-                onError={() => setImgOk(false)}
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-neutral-200 font-display text-3xl font-semibold tracking-[0.2em] text-neutral-600">
-                Preview
-              </div>
-            )}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/[0.06] to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-          </div>
-        </div>
-      </div>
-
-      <div className={`space-y-6 ${reverse ? "lg:[direction:ltr]" : ""}`}>
-        <p className="font-sans text-[0.625rem] font-semibold uppercase tracking-[0.35em] text-neutral-600">
-          {String(index + 1).padStart(2, "0")}
-        </p>
-
-        {hasTags && (
-          <div className="flex flex-wrap gap-2">
-            {project.tags!.map((tag) => (
-              <span
-                key={tag}
-                className="inline-flex items-center rounded-full border border-neutral-950/10 bg-neutral-950/[0.05] px-3 py-0.5 font-sans text-[0.625rem] font-semibold uppercase tracking-widest text-neutral-700"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-
-        <h3 className="font-display text-3xl font-semibold md:text-4xl text-neutral-950">
-          {project.title}
-        </h3>
-        <p className="max-w-lg font-sans font-medium leading-relaxed text-neutral-800">
-          {project.description}
-        </p>
-        <p className="font-sans text-sm font-semibold tracking-wide text-neutral-700">
-          {project.stack}
-        </p>
-        <div className="flex flex-wrap gap-4 pt-2">
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="glass-light glass-light-hover inline-flex items-center justify-center px-8 py-3 font-sans text-[0.6875rem] font-semibold uppercase tracking-editorial text-neutral-950"
-          >
-            Live Preview
-          </a>
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center justify-center border border-neutral-950 px-8 py-3 font-sans text-[0.6875rem] font-semibold uppercase tracking-editorial text-neutral-950 transition-all duration-500 ease-luxury hover:bg-neutral-950 hover:text-white"
-          >
-            GitHub
-          </a>
-        </div>
-      </div>
-    </motion.article>
   );
 }
