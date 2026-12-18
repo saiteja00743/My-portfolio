@@ -7,11 +7,7 @@ const experience = {
   period: "January 2026 – April 2026",
   duration: "3 months",
   status: "Completed",
-  highlights: [
-    "Led Android development delivery and owned the domain end-to-end",
-    "Accountable for team outcomes, code quality, and on-time delivery",
-    "Mentored peers and collaborated in a structured product environment",
-  ],
+  summary: "Led Android development, reviewed code and mentored teammates.",
 };
 
 const documentActions = [
@@ -38,11 +34,7 @@ const zidioExperience = {
   period: "2026",
   duration: "2 months",
   status: "Completed",
-  highlights: [
-    "Built and deployed responsive web applications using modern front-end technologies",
-    "Collaborated with cross-functional teams on real-world client projects",
-    "Delivered production-ready features under industry-standard timelines",
-  ],
+  summary: "Built and deployed responsive websites for clients.",
 };
 
 const zidioDocuments = [
@@ -68,180 +60,52 @@ const ibmExperience = {
   org: "IBM SkillsBuild × Edunet Foundation × AICTE",
   period: "June 2026 – Present",
   status: "Ongoing",
-  highlights: [
-    "AI & Machine Learning — model building and evaluation",
-    "Full Stack Development — React, Node.js, FastAPI",
-    "Python Programming — scripts, APIs, data processing",
-    "Industry Project Experience — real-world deliverables",
-    "Cloud & DevOps — Git, GitHub, deployment workflows",
-  ],
-  description:
-    "AICTE University Engagement Internship Program through IBM SkillsBuild and Edunet Foundation — working on production-oriented AI and full stack projects with industry guidance.",
+  summary: "Built and evaluated ML models and developed APIs with Python and FastAPI.",
 };
+
+
+const internships = [
+  { ...experience, documents: documentActions },
+  { ...zidioExperience, documents: zidioDocuments },
+  {
+    ...ibmExperience,
+    documents: [{
+      id: "ibm-certificate",
+      label: "Certificate",
+      href: "/ibm-completion-certificate.jpg",
+      downloadName: "IBM_SkillsBuild_Sai_Teja_Gajavelli.jpg",
+    }],
+  },
+];
 
 export function ExperienceCertificates() {
   return (
     <section id="experience" className="py-2">
-      <MacWindowFrame title="Work Experience & Verified Internship Documents">
-        <div className="space-y-6">
-          {/* Intro notice */}
-          <div className="border border-black bg-[#F5F5F5] p-3 font-retro text-[11px] text-black/80">
-            Formal engineering internships with verified credentials issued by UptoSkills, Zidio Development, and IBM SkillsBuild × AICTE.
-          </div>
-
-          <div className="grid gap-6">
-            {/* 1. UptoSkills Card */}
-            <article className="border-2 border-black bg-white p-5 shadow-[2px_2px_0_#000]">
-              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-black pb-3">
-                <div>
-                  <h3 className="font-retro text-base font-bold text-black sm:text-lg">
-                    {experience.role}
-                  </h3>
-                  <p className="mt-1 font-sans text-xs font-semibold text-black/70">
-                    {experience.org} · {experience.period} · {experience.duration}
-                  </p>
-                </div>
-                <span className="retro-badge retro-badge-cyan">
-                  {experience.status}
-                </span>
+      <MacWindowFrame title="Experience">
+        <div className="divide-y divide-black/20">
+          {internships.map((job) => (
+            <article key={job.org} className="py-4 first:pt-0 last:pb-0">
+              <div className="flex flex-wrap items-center justify-between gap-1">
+                <h3 className="font-retro text-sm font-bold">{job.role}</h3>
+                <span className="text-xs">{job.period}</span>
               </div>
-
-              <ul className="mt-4 space-y-2 font-sans text-xs text-black/80">
-                {experience.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <span className="font-retro font-bold text-black">▸</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-5 flex flex-wrap gap-2 border-t border-black/20 pt-4">
-                {documentActions.map((doc) => (
-                  <div key={doc.id} className="flex gap-2">
-                    <a
-                      href={encodeURI(doc.href)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="retro-btn"
-                    >
-                      Preview {doc.label} ↗
-                    </a>
-                    <a
-                      href={encodeURI(doc.href)}
-                      download={doc.downloadName}
-                      className="retro-btn retro-btn-primary"
-                    >
-                      Download 💾
-                    </a>
+              <p className="mt-1 text-sm font-semibold">{job.org}</p>
+              <p className="mt-1 text-sm">{job.summary}</p>
+              <details className="mt-2 text-xs">
+                <summary className="cursor-pointer font-semibold text-[#000080]">Documents</summary>
+                {job.documents.map((doc) => (
+                  <div key={doc.id} className="mt-2 flex flex-wrap gap-4 underline">
+                    <a href={encodeURI(doc.href)} target="_blank" rel="noreferrer">{doc.label} ↗</a>
+                    <a href={encodeURI(doc.href)} download={doc.downloadName}>Download ↓</a>
                   </div>
                 ))}
-              </div>
+                {job.org === ibmExperience.org && (
+                  <a href="https://skillsbuild.org" target="_blank" rel="noreferrer"
+                    className="mt-2 inline-block underline">IBM SkillsBuild ↗</a>
+                )}
+              </details>
             </article>
-
-            {/* 2. Zidio Card */}
-            <article className="border-2 border-black bg-white p-5 shadow-[2px_2px_0_#000]">
-              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-black pb-3">
-                <div>
-                  <h3 className="font-retro text-base font-bold text-black sm:text-lg">
-                    {zidioExperience.role}
-                  </h3>
-                  <p className="mt-1 font-sans text-xs font-semibold text-black/70">
-                    {zidioExperience.org} · {zidioExperience.period} · {zidioExperience.duration}
-                  </p>
-                </div>
-                <span className="retro-badge retro-badge-cyan">
-                  {zidioExperience.status}
-                </span>
-              </div>
-
-              <ul className="mt-4 space-y-2 font-sans text-xs text-black/80">
-                {zidioExperience.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <span className="font-retro font-bold text-black">▸</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-5 flex flex-wrap gap-2 border-t border-black/20 pt-4">
-                {zidioDocuments.map((doc) => (
-                  <div key={doc.id} className="flex gap-2">
-                    <a
-                      href={encodeURI(doc.href)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="retro-btn"
-                    >
-                      Preview {doc.label} ↗
-                    </a>
-                    <a
-                      href={encodeURI(doc.href)}
-                      download={doc.downloadName}
-                      className="retro-btn retro-btn-primary"
-                    >
-                      Download 💾
-                    </a>
-                  </div>
-                ))}
-              </div>
-            </article>
-
-            {/* 3. IBM SkillsBuild Card */}
-            <article className="border-2 border-black bg-white p-5 shadow-[2px_2px_0_#000]">
-              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-black pb-3">
-                <div>
-                  <h3 className="font-retro text-base font-bold text-black sm:text-lg">
-                    {ibmExperience.role}
-                  </h3>
-                  <p className="mt-1 font-sans text-xs font-semibold text-black/70">
-                    {ibmExperience.org} · {ibmExperience.period}
-                  </p>
-                </div>
-                <span className="retro-badge retro-badge-mint">
-                  🟢 {ibmExperience.status}
-                </span>
-              </div>
-
-              <p className="mt-3 font-sans text-xs text-black/80 leading-relaxed">
-                {ibmExperience.description}
-              </p>
-
-              <ul className="mt-3 space-y-2 font-sans text-xs text-black/80">
-                {ibmExperience.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <span className="font-retro font-bold text-black">▸</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-5 flex flex-wrap gap-2 border-t border-black/20 pt-4">
-                <a
-                  href="/ibm-completion-certificate.jpg"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="retro-btn"
-                >
-                  Preview Certificate ↗
-                </a>
-                <a
-                  href="/ibm-completion-certificate.jpg"
-                  download="IBM_SkillsBuild_Edunet_AICTE_Completion_Certificate_Sai_Teja_Gajavelli.jpg"
-                  className="retro-btn retro-btn-primary"
-                >
-                  Download Certificate 💾
-                </a>
-                <a
-                  href="https://skillsbuild.org"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="retro-btn"
-                >
-                  IBM Program ↗
-                </a>
-              </div>
-            </article>
-          </div>
+          ))}
         </div>
       </MacWindowFrame>
     </section>

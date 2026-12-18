@@ -5,9 +5,10 @@ const links = [
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
   { href: "#skills", label: "Skills" },
-  { href: "#certificates", label: "Favorites" },
+  { href: "#certificates", label: "Certificates" },
   { href: "#resume", label: "Resume" },
-  { href: "#contact", label: "Social" },
+  { href: "#feedback", label: "Feedback" },
+  { href: "#contact", label: "Contact" },
 ];
 
 function MacClock() {
@@ -75,7 +76,7 @@ export function Navbar() {
           </a>
 
           {/* Desktop Nav Items */}
-          <nav aria-label="Primary" className="hidden items-center gap-4 md:flex lg:gap-7">
+          <nav aria-label="Primary" className="hidden items-center gap-2 lg:flex xl:gap-5">
             {links.map((link) => (
               <a
                 key={link.href}
@@ -88,7 +89,7 @@ export function Navbar() {
           </nav>
 
           {/* Mobile brand display */}
-          <span className="font-retro text-[11px] font-bold uppercase tracking-wider text-black md:hidden">
+          <span className="font-retro text-[11px] font-bold uppercase tracking-wider text-black lg:hidden">
             Sai Teja OS
           </span>
         </div>
@@ -121,7 +122,7 @@ export function Navbar() {
           {/* Mobile Menu Button */}
           <button
             type="button"
-            className="flex h-7 items-center justify-center border-2 border-black bg-[#EAEAEA] px-2 font-retro text-[11px] font-bold text-black shadow-[1px_1px_0_#000] active:translate-x-0.5 active:translate-y-0.5 md:hidden"
+            className="flex h-7 items-center justify-center border-2 border-black bg-[#EAEAEA] px-2 font-retro text-[11px] font-bold text-black shadow-[1px_1px_0_#000] active:translate-x-0.5 active:translate-y-0.5 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen(!open)}
           >
@@ -132,7 +133,7 @@ export function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {open && (
-        <div className="mx-auto max-w-6xl border-2 border-t-0 border-black bg-[#EAEAEA] p-3 shadow-[2px_2px_0_#000] md:hidden">
+        <div className="mx-auto max-w-6xl border-2 border-t-0 border-black bg-[#EAEAEA] p-3 shadow-[2px_2px_0_#000] lg:hidden">
           <div className="grid grid-cols-2 gap-2">
             {links.map((link) => (
               <a

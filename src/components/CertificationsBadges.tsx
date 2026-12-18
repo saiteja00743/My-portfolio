@@ -148,15 +148,11 @@ export function CertificationsBadges() {
 
   return (
     <section id="certificates" className="py-2">
-      <MacWindowFrame
-        title={`Verified Credentials & Badges (${filteredData.length})`}
-        headerRight={
-          <span className="font-retro text-[10px] text-black">
-            {activeTab.toUpperCase()}
-          </span>
-        }
-      >
-        <div className="space-y-6">
+      <MacWindowFrame title="Certificates">
+        <details className="space-y-4">
+          <summary className="cursor-pointer font-retro text-sm font-bold">
+            Browse {certificatesData.length} credentials
+          </summary>
           {/* Tab buttons */}
           <div className="flex flex-wrap items-center gap-1.5 border-b-2 border-black pb-4">
             {categories.map((cat) => (
@@ -208,7 +204,7 @@ export function CertificationsBadges() {
               </div>
             ))}
           </div>
-        </div>
+        </details>
 
         {/* Retro Mac Dialog Lightbox */}
         {selectedCert && (

@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { ProjectCover } from "./ProjectCover";
 import { projects } from "../data/projects";
 import { MacWindowFrame } from "./MacWindowFrame";
 
@@ -13,6 +14,9 @@ const CATEGORIES = [
 export function Projects() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+
+  const [expanded, setExpanded] = useState(false);
+  const browsing = expanded || selectedCategory !== "All" || !!searchQuery.trim();
 
   const filteredProjects = useMemo(() => {
     return projects.filter((p) => {
@@ -30,8 +34,8 @@ export function Projects() {
 
         if (selectedCategory === "AI & ML") {
           matchesCategory =
-            text.includes("ai") ||
-            text.includes("ml") ||
+            /\bai\b/.test(text) ||
+            /\bml\b/.test(text) ||
             text.includes("deep learning") ||
             text.includes("voice") ||
             text.includes("vision") ||
@@ -49,13 +53,12 @@ export function Projects() {
           matchesCategory =
             text.includes("agency") ||
             text.includes("startup") ||
-            text.includes("client") ||
-            text.includes("saas");
+            text.includes("client");
         } else if (selectedCategory === "Data & FinTech") {
           matchesCategory =
             text.includes("bitcoin") ||
             text.includes("fintech") ||
-            text.includes("data") ||
+            /\bdata\b/.test(text) ||
             text.includes("analytics") ||
             text.includes("forecasting") ||
             text.includes("xgboost");
@@ -83,14 +86,7 @@ export function Projects() {
 
   return (
     <section id="projects" className="py-2">
-      <MacWindowFrame
-        title={`Work / Projects (${filteredProjects.length} Files)`}
-        headerRight={
-          <span className="font-retro text-[10px] text-black">
-            {selectedCategory}
-          </span>
-        }
-      >
+      <MacWindowFrame title={browsing ? `Projects (${filteredProjects.length})` : "Selected projects"}>
         <div className="space-y-6">
           {/* Filter Bar & Search */}
           <div className="flex flex-col gap-4 border-b-2 border-black pb-4 sm:flex-row sm:items-center sm:justify-between">
@@ -137,46 +133,27 @@ export function Projects() {
 
           {/* Projects Grid */}
           {filteredProjects.length > 0 ? (
-            <div className="grid gap-6 md:grid-cols-2">
-              {filteredProjects.map((p, idx) => (
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {(browsing ? filteredProjects : filteredProjects.slice(0, 3)).map((p) => (
                 <article
                   key={p.title}
                   className="flex flex-col justify-between border-2 border-black bg-white p-4 shadow-[2px_2px_0_#000] transition-transform hover:-translate-y-0.5"
                 >
                   <div className="space-y-3">
-                    {/* File Header */}
-                    <div className="flex items-center justify-between border-b border-black pb-2 select-none">
-                      <div className="flex items-center gap-2">
-                        <span className="font-retro text-[10px] font-bold text-black/60">
-                          {String(idx + 1).padStart(2, "0")}.APP
-                        </span>
-                      </div>
-                      <span className="retro-badge retro-badge-cyan">
-                        {p.tags?.[0] || "Featured"}
-                      </span>
-                    </div>
-
                     {/* Image Preview with classic Mac frame */}
-                    <div className="relative aspect-[16/9] overflow-hidden border border-black bg-[#EAEAEA]">
-                      <img
-                        src={p.image}
-                        alt={p.imageAlt}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform hover:scale-105"
-                      />
-                    </div>
+                    <ProjectCover project={p} />
 
                     {/* Title & Description */}
                     <h3 className="font-retro text-base font-bold text-black sm:text-lg">
                       {p.title}
                     </h3>
-                    <p className="font-sans text-xs leading-relaxed text-black/80 line-clamp-3">
+                    <p className="font-sans text-xs leading-relaxed text-black/80">
                       {p.description}
                     </p>
 
                     {/* Stack Pill Box */}
                     <div className="border border-black/20 bg-[#F9F9F9] p-2 font-retro text-[10px] font-semibold text-black/80">
-                      STACK: {p.stack}
+                      {p.stack.split(" · ").slice(0, 3).join(" · ")}
                     </div>
                   </div>
 
@@ -188,16 +165,18 @@ export function Projects() {
                       rel="noreferrer"
                       className="retro-btn retro-btn-primary flex-1 text-center"
                     >
-                      Live Preview ↗
+                      {p.liveUrl.includes("github.com/") ? "GitHub" : "Live demo"} ↗
                     </a>
-                    <a
-                      href={p.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="retro-btn flex-1 text-center"
-                    >
-                      Source Code ↗
-                    </a>
+                    {p.liveUrl !== p.githubUrl && (
+                      <a
+                        href={p.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="retro-btn flex-1 text-center"
+                      >
+                        {p.githubUrl.includes("github.com/") ? "GitHub" : "Details"} ↗
+                      </a>
+                    )}
                   </div>
                 </article>
               ))}
@@ -205,7 +184,7 @@ export function Projects() {
           ) : (
             <div className="border-2 border-black bg-[#FAFAFA] p-8 text-center shadow-[2px_2px_0_#000]">
               <p className="font-retro text-sm font-bold text-black">
-                No matching files found.
+                No matching projects.
               </p>
               <button
                 type="button"
@@ -216,6 +195,17 @@ export function Projects() {
                 className="retro-btn retro-btn-primary mt-4"
               >
                 Reset Search
+              </button>
+            </div>
+          )}
+          {selectedCategory === "All" && !searchQuery.trim() && (
+            <div className="text-center">
+              <button type="button" className="retro-btn" aria-expanded={expanded}
+                onClick={() => {
+                  if (expanded) document.getElementById("projects")?.scrollIntoView();
+                  setExpanded(!expanded);
+                }}>
+                {expanded ? "Show fewer" : `View all ${projects.length} projects`}
               </button>
             </div>
           )}

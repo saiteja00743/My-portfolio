@@ -51,11 +51,8 @@ const groups = [
 export function Skills() {
   return (
     <section id="skills" className="py-2">
-      <MacWindowFrame title="Favorites — Technical Skills & Architecture Stack">
+      <MacWindowFrame title="Skills">
         <div className="space-y-6">
-          <p className="font-sans text-xs text-black/80">
-            Comprehensive full-stack engineering and artificial intelligence toolkit applied across production projects, hackathons, and internship deliveries.
-          </p>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {groups.map((group) => (

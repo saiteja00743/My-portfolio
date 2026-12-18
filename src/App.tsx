@@ -3,6 +3,7 @@ import { Navbar } from "./components/Navbar";
 import { DesktopIcons } from "./components/DesktopIcons";
 import { Hero } from "./components/Hero";
 import { Projects } from "./components/Projects";
+import { Collaborations } from "./components/Collaborations";
 import { About } from "./components/About";
 import { ExperienceCertificates } from "./components/ExperienceCertificates";
 import { Skills } from "./components/Skills";
@@ -30,6 +31,7 @@ export default function App() {
           <main className="space-y-4">
             <Hero />
             <Projects />
+            <Collaborations />
             <About />
             <ExperienceCertificates />
             <Skills />

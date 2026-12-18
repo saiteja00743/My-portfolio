@@ -17,16 +17,16 @@ export function Contact() {
 
   return (
     <section id="contact" className="py-2">
-      <MacWindowFrame title="Social / Get In Touch — Send a Message">
+      <MacWindowFrame title="Contact">
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Left: Contact Info */}
           <div className="space-y-4 border-2 border-black bg-[#FAFAFA] p-5 shadow-[2px_2px_0_#000]">
             <div>
               <span className="font-retro text-xs font-bold uppercase text-black">
-                Communication Channels
+                Get in touch
               </span>
               <p className="mt-2 font-sans text-xs text-black/80 leading-relaxed">
-                Open to full-time software engineering roles, internships, and freelance collaborations. Send a message to reach me directly on WhatsApp.
+                Open to full-time roles, internships and freelance work.
               </p>
             </div>
 
@@ -84,7 +84,7 @@ export function Contact() {
           >
             <div>
               <span className="font-retro text-xs font-bold uppercase text-black">
-                Send Direct Message (via WhatsApp)
+                Message me
               </span>
             </div>
 
@@ -130,7 +130,7 @@ export function Contact() {
               type="submit"
               className="retro-btn retro-btn-primary w-full py-2.5 text-center text-xs"
             >
-              Transmit Message to WhatsApp 💬
+              Continue to WhatsApp
             </button>
           </form>
         </div>
