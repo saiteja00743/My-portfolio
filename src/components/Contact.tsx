@@ -18,9 +18,9 @@ export function Contact() {
   return (
     <section id="contact" className="py-2">
       <MacWindowFrame title="Contact">
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
           {/* Left: Contact Info */}
-          <div className="space-y-4 border-2 border-black bg-[#FAFAFA] p-5 shadow-[2px_2px_0_#000]">
+          <div className="min-w-0 space-y-4 border-2 border-black bg-[#FAFAFA] p-3 shadow-[2px_2px_0_#000] sm:p-5">
             <div>
               <span className="font-retro text-xs font-bold uppercase text-black">
                 Get in touch
@@ -59,16 +59,16 @@ export function Contact() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center justify-between border border-black/10 bg-white p-2 font-sans text-xs"
+                  className="flex flex-col gap-1 border border-black/10 bg-white p-2 font-sans text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3"
                 >
-                  <span className="flex items-center gap-2 font-retro text-[10px] font-bold text-black">
+                  <span className="flex shrink-0 items-center gap-2 font-retro text-[10px] font-bold text-black">
                     <span>{item.icon}</span> {item.label}:
                   </span>
                   <a
                     href={item.href}
                     target={item.href.startsWith("http") ? "_blank" : undefined}
                     rel="noreferrer"
-                    className="font-medium text-[#000080] underline hover:text-black truncate max-w-[200px] sm:max-w-xs"
+                    className="min-w-0 font-medium text-[#000080] underline [overflow-wrap:anywhere] hover:text-black sm:text-right"
                   >
                     {item.value}
                   </a>
@@ -80,7 +80,7 @@ export function Contact() {
           {/* Right: Retro Message Form */}
           <form
             onSubmit={handleSubmit}
-            className="space-y-4 border-2 border-black bg-white p-5 shadow-[2px_2px_0_#000]"
+            className="min-w-0 space-y-4 border-2 border-black bg-white p-3 shadow-[2px_2px_0_#000] sm:p-5"
           >
             <div>
               <span className="font-retro text-xs font-bold uppercase text-black">
@@ -96,7 +96,7 @@ export function Contact() {
                 name="name"
                 required
                 className="retro-input w-full text-xs"
-                placeholder="Recruiter / Collaborator Name"
+                placeholder="Your name"
               />
             </div>
 
@@ -121,14 +121,14 @@ export function Contact() {
                 name="message"
                 required
                 rows={3}
-                className="retro-input w-full text-xs"
+                className="retro-input w-full resize-y text-xs"
                 placeholder="I would like to discuss an opportunity or project..."
               />
             </div>
 
             <button
               type="submit"
-              className="retro-btn retro-btn-primary w-full py-2.5 text-center text-xs"
+              className="retro-btn retro-btn-primary min-h-10 w-full !whitespace-normal text-center text-xs"
             >
               Continue to WhatsApp
             </button>
